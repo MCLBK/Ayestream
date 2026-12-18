@@ -40,7 +40,7 @@ export function Hero({ products }: { products: Product[] }) {
     <section className="relative overflow-hidden border-b border-ink-900/[0.07] bg-surface-paper">
       <Container
         className={cn(
-          'grid items-center gap-14 pb-12 pt-14 sm:pb-16 sm:pt-20 lg:gap-12 lg:pb-20 lg:pt-24',
+          'grid items-center gap-14 pb-12 pt-12 sm:pb-14 sm:pt-16 lg:gap-12 lg:pb-16 lg:pt-20',
           showcase.length > 0 && 'lg:grid-cols-[1.45fr_1fr]'
         )}
       >
@@ -70,21 +70,6 @@ export function Hero({ products }: { products: Product[] }) {
                 <ArrowDown className="h-4 w-4" />
               </a>
             </div>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <dl className="mt-12 grid max-w-xl divide-y divide-ink-900/[0.08] border-t border-ink-900/[0.08] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              {[
-                ['Paiement', 'FedaPay'],
-                ['Moyens', 'Mobile Money, carte'],
-                ['Support', 'WhatsApp, 7j/7'],
-              ].map(([k, v]) => (
-                <div key={k} className="flex items-baseline justify-between gap-4 py-3 sm:block sm:px-5 sm:py-0 sm:pt-4 sm:first:pl-0">
-                  <dt className="label">{k}</dt>
-                  <dd className="text-sm font-medium leading-snug text-ink-900 sm:mt-0.5">{v}</dd>
-                </div>
-              ))}
-            </dl>
           </Reveal>
         </div>
 

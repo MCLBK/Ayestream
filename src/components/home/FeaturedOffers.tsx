@@ -58,6 +58,20 @@ export function FeaturedOffers({ products }: { products: Product[] }) {
             </div>
           </>
         )}
+
+        {/* Repères pratiques, sous la sélection */}
+        <dl className="mt-12 grid divide-y divide-ink-900/[0.08] border-t border-ink-900/[0.08] sm:mt-14 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {[
+            ['Paiement', 'FedaPay'],
+            ['Moyens', 'Mobile Money, carte'],
+            ['Support', 'WhatsApp, 7j/7'],
+          ].map(([k, v]) => (
+            <div key={k} className="flex items-baseline justify-between gap-4 py-3 sm:block sm:px-6 sm:py-0 sm:pt-5 sm:first:pl-0">
+              <dt className="label">{k}</dt>
+              <dd className="text-sm font-medium leading-snug text-ink-900 sm:mt-0.5">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   )
