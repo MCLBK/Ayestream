@@ -42,7 +42,11 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: product.title,
     description: product.description,
-    openGraph: { images: product.image ? [{ url: product.image }] : [] },
+    openGraph: {
+      title: product.title,
+      description: product.description,
+      images: product.image ? [{ url: product.image }] : [{ url: '/og', width: 1200, height: 630 }],
+    },
   }
 }
 

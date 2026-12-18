@@ -224,10 +224,10 @@ export function BrandingForm({ initialSettings }: { initialSettings: Settings | 
               hint={form.bannerText ? `${form.bannerText.length}/255 caractères` : 'Laissez vide pour masquer le bandeau.'}
             />
             <ImageUrlField
-              label="URL de l'image de bannière"
+              label="Image de partage (bannière)"
               value={form.bannerUrl}
               onChange={(v) => set('bannerUrl', v)}
-              hint="Enregistrée, mais pas encore affichée sur le site public."
+              hint="Image de partage (WhatsApp, Facebook, X…) — format conseillé 1200 × 630. Vide : image AyeStream par défaut."
             />
           </Section>
 

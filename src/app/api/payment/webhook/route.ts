@@ -50,8 +50,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Transaction introuvable dans le payload' }, { status: 400 })
   }
 
-  // Ne traiter que les événements de paiement réussi
   const isApprovedEvent = eventName.includes('approved') || eventName.includes('transaction.approved')
+  const isDeclinedEvent = eventName.includes('declined')
+  const isCanceledEvent = eventName.includes('canceled') || eventName.includes('cancelled')
+
+  // Paiement refusé / annulé : la commande sort de l'état "en attente"
+  // pour que le client et l'admin voient l'échec au lieu d'une attente infinie.
+  if (isDeclinedEvent || isCanceledEvent) {
+    return handleUnsuccessfulPayment(transactionId, isDeclinedEvent ? 'failed' : 'cancelled')
+  }
+
+  // Tous les autres événements (created, pending, …) sont ignorés.
   if (!isApprovedEvent) {
     return NextResponse.json({ received: true, ignored: true })
   }
@@ -176,4 +185,44 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({ received: true })
+}
+
+/**
+ * Transaction refusée ou annulée.
+ * Mêmes garanties que le flux "approved" : le statut est re-vérifié
+ * auprès de FedaPay, et seule une commande encore "pending" est modifiée
+ * (une commande déjà payée n'est jamais rétrogradée).
+ */
+async function handleUnsuccessfulPayment(
+  transactionId: string,
+  nextStatus: 'failed' | 'cancelled'
+) {
+  try {
+    const liveTransaction = await getFedaPayTransaction(transactionId)
+    const live = String(liveTransaction.status || '').toLowerCase()
+    const confirmed =
+      nextStatus === 'failed' ? live === 'declined' : live === 'canceled' || live === 'cancelled'
+    if (!confirmed) {
+      console.warn('FedaPay webhook: statut serveur différent de l’événement', live)
+      return NextResponse.json({ received: true, statusMismatch: true })
+    }
+  } catch (err) {
+    console.error('FedaPay webhook: échec de vérification du statut', err)
+    return NextResponse.json({ error: 'Vérification du statut impossible' }, { status: 502 })
+  }
+
+  const supabase = createAdminClient()
+  const { data, error } = await supabase
+    .from('orders')
+    .update({ payment_status: nextStatus })
+    .eq('fedapay_transaction_id', transactionId)
+    .eq('payment_status', 'pending')
+    .select('id')
+
+  if (error) {
+    console.error('FedaPay webhook: mise à jour du statut impossible', error)
+    return NextResponse.json({ error: 'Mise à jour impossible' }, { status: 500 })
+  }
+
+  return NextResponse.json({ received: true, updated: (data?.length ?? 0) > 0 })
 }

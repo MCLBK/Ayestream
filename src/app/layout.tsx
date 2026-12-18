@@ -8,6 +8,7 @@ import { SiteChrome } from '@/components/layout/SiteChrome'
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar'
 import { getSettings } from '@/lib/get-settings'
 import { SITE_URL, SITE_NAME } from '@/lib/constants'
+import { isUsableImageSrc } from '@/lib/images'
 
 const sora = Sora({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -17,6 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings()
   const siteName = settings?.site_name || SITE_NAME
   const favicon = settings?.favicon_url
+  // Image de partage : la bannière définie dans l'admin, sinon l'image générée /og.
+  const shareImage = isUsableImageSrc(settings?.banner_url)
+    ? { url: settings!.banner_url!.trim(), alt: siteName }
+    : { url: '/og', width: 1200, height: 630, alt: siteName }
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -37,12 +42,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${siteName} — Streaming, IA et services numériques premium`,
       description:
         "Accès premium streaming et intelligence artificielle, livraison automatique instantanée ou activation accompagnée par WhatsApp.",
-      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: siteName }],
+      images: [shareImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${siteName} — Streaming, IA et services numériques premium`,
       description: 'Accès premium streaming et intelligence artificielle, livraison instantanée.',
+      images: [shareImage.url],
     },
     icons: {
       // Le favicon configuré dans l'admin (branding dynamique) prend le pas
