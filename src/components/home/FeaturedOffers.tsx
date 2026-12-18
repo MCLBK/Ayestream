@@ -15,7 +15,7 @@ export function FeaturedOffers({ products }: { products: Product[] }) {
   const selection = products.slice(0, 6)
 
   return (
-    <section className="border-y border-ink-900/[0.07] bg-surface-muted py-20 [--card-notch:#F3F4F6] sm:py-28">
+    <section className="border-b border-ink-900/[0.07] bg-surface-muted py-14 [--card-notch:#F3F4F6] sm:py-20">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <Reveal>

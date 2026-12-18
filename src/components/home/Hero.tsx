@@ -40,7 +40,7 @@ export function Hero({ products }: { products: Product[] }) {
     <section className="relative overflow-hidden border-b border-ink-900/[0.07] bg-surface-paper">
       <Container
         className={cn(
-          'grid items-center gap-14 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:gap-12 lg:pb-24 lg:pt-24',
+          'grid items-center gap-14 pb-12 pt-14 sm:pb-16 sm:pt-20 lg:gap-12 lg:pb-20 lg:pt-24',
           showcase.length > 0 && 'lg:grid-cols-[1.45fr_1fr]'
         )}
       >

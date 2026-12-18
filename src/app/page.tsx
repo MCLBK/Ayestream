@@ -33,8 +33,8 @@ export default async function HomePage() {
   return (
     <>
       <Hero products={products} />
-      <Universes products={products} />
       <FeaturedOffers products={products} />
+      <Universes products={products} />
       <HowItWorks products={products} />
       <Faq whatsappNumber={whatsapp} />
       <ClosingCTA whatsappNumber={whatsapp} />
