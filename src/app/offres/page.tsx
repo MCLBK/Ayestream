@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 
 export const revalidate = 60
 
+const OTHER_SECTION = { value: 'autre', label: 'Autres', line: 'Réseaux sociaux et autres abonnements.' }
+
 type SearchParams = { category?: string; livraison?: string; tri?: string }
 
 async function getProducts(): Promise<Product[]> {
@@ -46,9 +48,13 @@ export default async function OffresPage({ searchParams }: { searchParams: Searc
 
   const counts: CatalogCounts = { all: products.length }
   for (const u of UNIVERSES) counts[u.value] = products.filter((p) => p.category === u.value).length
+  counts.autre = products.filter((p) => p.category === 'autre').length
+
+  // Onglet « Autres » (ex : Snapchat+) affiché seulement s'il contient des offres
+  const sections = counts.autre > 0 ? [...UNIVERSES, OTHER_SECTION] : UNIVERSES
 
   const filtered = applyFilters(products, searchParams)
-  const active = UNIVERSES.find((u) => u.value === searchParams.category)
+  const active = sections.find((u) => u.value === searchParams.category)
   const filteredByDelivery = Boolean(searchParams.livraison && searchParams.livraison !== 'all')
 
   return (
@@ -69,7 +75,7 @@ export default async function OffresPage({ searchParams }: { searchParams: Searc
         </header>
 
         <Suspense fallback={<div className="h-[65px] border-b border-ink-900/[0.07]" />}>
-          <CatalogShell categories={UNIVERSES.map(({ value, label }) => ({ value, label: value === 'ia' ? 'IA' : label }))} counts={counts}>
+          <CatalogShell categories={sections.map(({ value, label }) => ({ value, label: value === 'ia' ? 'IA' : label }))} counts={counts}>
             <CatalogResults>
               <p className="mb-5 mt-6 text-[13px] font-medium text-ink-900/45" aria-live="polite">
                 {filtered.length} offre{filtered.length > 1 ? 's' : ''}
