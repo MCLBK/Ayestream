@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Tokens AyeStream — valeurs par défaut (canaux RGB).
+ * <BrandTheme /> les surcharge à partir des réglages enregistrés dans
+ * l'admin (table settings) : couleur principale -> brand, secondaire -> ink.
+ */
+/* Note : --font-display / --font-body / --font-mono sont définies par
+   next/font (classes posées sur <html> dans layout.tsx). Ne pas les
+   redéclarer ici, sous peine d'écraser les polices réellement chargées. */
+:root {
+  --brand-50: 240 252 233;
+  --brand-100: 220 247 204;
+  --brand-300: 136 227 98;
+  --brand-500: 57 209 10;
+  --brand-600: 46 167 8;
+  --brand-700: 30 110 5;
+  --brand-fg: 17 18 17;
+
+  --ink-950: 10 10 10;
+  --ink-900: 17 17 17;
+  --ink-800: 26 26 26;
+  --ink-700: 45 45 45;
+  --ink-600: 72 72 72;
+
+  /* Compat : anciennes variables encore lues par certains composants */
+  --color-brand: rgb(var(--brand-500));
+  --color-ink: rgb(var(--ink-800));
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-surface-paper text-ink-900;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgb(var(--brand-500) / 0.28);
+    color: rgb(var(--ink-900));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand-500));
+    outline-offset: 2px;
+  }
+
+  /* Le défilement fluide n'est activé que si l'utilisateur l'accepte */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Compense le header collant lors des ancres (#comment-ca-marche, #faq) */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  /* Étiquette mono : métadonnées, index, références techniques */
+  .label-mono {
+    @apply font-mono text-micro uppercase text-ink-900/45;
+  }
+
+  /* Ligne de perforation d'un "pass" : séparation talon / corps */
+  .perforation {
+    position: relative;
+    height: 1px;
+    background-image: linear-gradient(to right, rgb(var(--ink-900) / 0.16) 50%, transparent 0%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+  }
+  .perforation::before,
+  .perforation::after {
+    content: '';
+    position: absolute;
+    top: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--notch-bg, #fafaf8);
+    box-shadow: inset 0 0 0 1px rgb(var(--ink-900) / 0.08);
+  }
+  .perforation::before {
+    left: -10px;
+    clip-path: inset(0 0 0 50%);
+  }
+  .perforation::after {
+    right: -10px;
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, rgb(var(--ink-900) / 0.05) 0px, rgb(var(--ink-900) / 0.09) 80px, rgb(var(--ink-900) / 0.05) 160px);
+    background-size: 800px 100%;
+    @apply animate-shimmer;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Barre de défilement discrète */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink-900) / 0.14);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
