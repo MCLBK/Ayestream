@@ -7,6 +7,9 @@ import PaymentConfirmationEmail from '@/emails/PaymentConfirmation'
 import AccessDeliveryEmail from '@/emails/AccessDelivery'
 import { formatPrice } from '@/lib/utils'
 
+// Route d'API : toujours exécutée à la demande, jamais pré-calculée au build.
+export const dynamic = 'force-dynamic'
+
 /**
  * POST /api/payment/webhook
  *

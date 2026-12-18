@@ -3,6 +3,9 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { rateLimit, getClientIp } from '@/lib/rate-limit'
 
+// Route d'API : toujours exécutée à la demande, jamais pré-calculée au build.
+export const dynamic = 'force-dynamic'
+
 /**
  * POST /api/admin/login
  * Authentifie un administrateur via Supabase Auth (email + mot de passe).

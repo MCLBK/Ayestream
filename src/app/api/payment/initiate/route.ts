@@ -4,6 +4,9 @@ import { createFedaPayTransaction } from '@/lib/fedapay'
 import { rateLimit, getClientIp } from '@/lib/rate-limit'
 import { SITE_URL } from '@/lib/constants'
 
+// Route d'API : toujours exécutée à la demande, jamais pré-calculée au build.
+export const dynamic = 'force-dynamic'
+
 /**
  * POST /api/payment/initiate
  * Body: { orderId: string }

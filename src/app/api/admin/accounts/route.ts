@@ -3,6 +3,9 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { requireAdmin } from '@/lib/auth-guard'
 import { accountSchema } from '@/lib/validations'
 
+// Route d'API : toujours exécutée à la demande, jamais pré-calculée au build.
+export const dynamic = 'force-dynamic'
+
 /**
  * GET /api/admin/accounts?productId=...
  * Liste les comptes du stock automatique (avec filtre produit optionnel).

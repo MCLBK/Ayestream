@@ -3,6 +3,9 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { requireAdmin } from '@/lib/auth-guard'
 import { settingsSchema } from '@/lib/validations'
 
+// Route d'API : toujours exécutée à la demande, jamais pré-calculée au build.
+export const dynamic = 'force-dynamic'
+
 /** GET /api/admin/branding — paramètres courants (aussi consommé publiquement via /api/products pour le thème) */
 export async function GET() {
   const supabase = createAdminClient()

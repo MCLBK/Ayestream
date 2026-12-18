@@ -4,6 +4,9 @@ import { checkoutSchema } from '@/lib/validations'
 import { generateOrderNumber } from '@/lib/utils'
 import { rateLimit, getClientIp } from '@/lib/rate-limit'
 
+// Route d'API : toujours exécutée à la demande, jamais pré-calculée au build.
+export const dynamic = 'force-dynamic'
+
 /**
  * POST /api/orders
  * Crée une commande en statut "pending". Ne déclenche AUCUNE livraison :
