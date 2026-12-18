@@ -61,7 +61,7 @@ export function CheckoutForm({ product }: { product: Product }) {
     const result = fieldSchemas[field].safeParse(value)
     if (!result.success) {
       const msg = result.error.issues[0]?.message
-      if (field === 'customerPhone') return 'Numéro invalide : 8 à 20 caractères, indicatif compris.'
+      if (field === 'customerPhone') return 'Numéro invalide : 8 à 20 caractères, indicatif compris.'
       return msg && msg !== 'Invalid email' ? msg : 'Adresse email invalide.'
     }
     return undefined
@@ -247,7 +247,7 @@ export function CheckoutForm({ product }: { product: Product }) {
             <p className="text-sm font-semibold text-ink-900">Paiement via FedaPay</p>
             <p className="mt-0.5 text-[13px] text-ink-900/50">Vous choisirez votre moyen de paiement sur FedaPay.</p>
           </div>
-          <div className="flex shrink-0 gap-1.5" aria-label="Moyens acceptés : Mobile Money, carte bancaire">
+          <div className="flex shrink-0 gap-1.5" aria-label="Moyens acceptés : Mobile Money, carte bancaire">
             <span className="flex h-9 items-center gap-1.5 rounded-lg bg-surface-muted px-2.5 text-xs font-medium text-ink-900/70">
               <Smartphone className="h-3.5 w-3.5" aria-hidden />
               <span className="hidden sm:inline">Mobile Money</span>

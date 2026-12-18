@@ -60,14 +60,13 @@ export function PassStack({ products }: { products: Product[] }) {
               <div className="relative aspect-[16/11]">
                 <ServiceCover product={product} />
               </div>
-              <div className="px-5 pb-4 pt-4">
+              <div className={front ? "px-5 pb-4 pt-4" : "invisible px-5 pb-4 pt-4"}>
                 <DeliveryMode type={product.type} />
                 <p className="mt-1.5 truncate font-display text-lg font-semibold tracking-tight text-ink-900">{product.title}</p>
               </div>
               <div className="perforation" aria-hidden />
-              <div className="flex items-center justify-between px-5 py-3.5">
+              <div className={front ? "px-5 py-3.5" : "invisible px-5 py-3.5"}>
                 <Price price={product.price} duration={product.duration_label || '1 mois'} size="sm" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-900/35">Pass</span>
               </div>
             </Link>
           </motion.div>

@@ -7,7 +7,7 @@ type Variant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'whatsapp' | 'dan
 type Size = 'sm' | 'md' | 'lg' | 'icon'
 
 const base =
-  'relative inline-flex select-none items-center justify-center whitespace-nowrap rounded-xl font-medium ' +
+  'relative inline-flex select-none items-center justify-center whitespace-nowrap rounded-xl font-medium [&_svg]:shrink-0 ' +
   'transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-paper ' +
   'disabled:pointer-events-none disabled:opacity-45 active:translate-y-px'

@@ -306,11 +306,11 @@ export function AccountsManager({ initialAccounts, products }: { initialAccounts
                   </div>
                   <div className="col-start-2 row-start-1 md:col-auto md:row-auto">
                     {a.available ? (
-                      <Badge variant="success" dot>
+                      <Badge variant="success">
                         Disponible
                       </Badge>
                     ) : (
-                      <Badge variant="muted" dot>
+                      <Badge variant="muted">
                         Utilisé
                       </Badge>
                     )}
@@ -371,7 +371,7 @@ export function AccountsManager({ initialAccounts, products }: { initialAccounts
           <Input
             label="Nom du service"
             required
-            placeholder="ex : Netflix Premium"
+            placeholder="ex : Netflix Premium"
             value={form.service}
             onChange={(e) => setForm({ ...form, service: e.target.value })}
           />
@@ -406,7 +406,7 @@ export function AccountsManager({ initialAccounts, products }: { initialAccounts
           <Input
             label="Infos profil"
             optional
-            placeholder="ex : Profil 2 — PIN 1234"
+            placeholder="ex : Profil 2 — PIN 1234"
             value={form.profileInfo}
             onChange={(e) => setForm({ ...form, profileInfo: e.target.value })}
           />
@@ -420,7 +420,7 @@ export function AccountsManager({ initialAccounts, products }: { initialAccounts
         onClose={() => !deleting && setToDelete(null)}
         onConfirm={confirmDelete}
         loading={deleting}
-        title="Retirer ce compte du stock ?"
+        title="Retirer ce compte du stock ?"
         confirmLabel="Retirer"
         description={
           <>
@@ -439,7 +439,7 @@ function DeleteButton({ account, onClick }: { account: AccountRow; onClick: () =
       type="button"
       onClick={onClick}
       disabled={!account.available}
-      aria-label={account.available ? `Retirer ${account.service} du stock` : 'Compte déjà attribué : suppression impossible'}
+      aria-label={account.available ? `Retirer ${account.service} du stock` : 'Compte déjà attribué : suppression impossible'}
       title={account.available ? 'Retirer du stock' : 'Déjà attribué à une commande'}
       className="flex h-8 w-8 items-center justify-center rounded-lg text-danger-500 hover:bg-danger-50 disabled:cursor-not-allowed disabled:opacity-25 disabled:hover:bg-transparent"
     >

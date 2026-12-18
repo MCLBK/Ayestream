@@ -31,7 +31,7 @@ export default async function ConfirmationPage({
   if (!order) notFound()
 
   // Paramètre ajouté par FedaPay à l'URL de retour. Il ne sert QU'À adapter
-  // le message d'attente : il n'est jamais considéré comme une preuve de
+  // le message d'attente : il n'est jamais considéré comme une preuve de
   // paiement (seul le webhook serveur fait foi).
   const redirectHint = ['approved', 'declined', 'canceled', 'cancelled'].includes(searchParams.status || '')
     ? (searchParams.status as string)

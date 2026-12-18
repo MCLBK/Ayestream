@@ -27,7 +27,7 @@ export default async function CheckoutPage({ params }: { params: { slug: string 
 
       <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
         <div className="min-w-0">
-          <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.03em] text-ink-900 sm:text-[34px]">
+          <h1 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.025em] text-ink-900 sm:text-[32px]">
             Finaliser la commande
           </h1>
           <p className="mt-2 text-[15px] text-ink-900/55">Une minute suffit. Aucun compte à créer.</p>

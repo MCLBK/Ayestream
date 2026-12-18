@@ -143,15 +143,14 @@ function HeaderView({ settings, activeCategory }: { settings: HeaderSettings; ac
             className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-surface-paper lg:hidden"
           >
             <nav aria-label="Menu mobile" className="flex min-h-full flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-8">
-              <p className="label-mono px-1">Catalogue</p>
+              <p className="label px-1">Catalogue</p>
               <ul className="mt-2 divide-y divide-ink-900/[0.07] border-y border-ink-900/[0.07]">
-                {UNIVERSES.map((u, i) => (
+                {UNIVERSES.map((u) => (
                   <li key={u.value}>
                     <Link
                       href={`/offres?category=${u.value}`}
                       className="group flex items-center gap-4 py-4"
                     >
-                      <span className="font-mono text-micro text-ink-900/35">0{i + 1}</span>
                       <span className="flex-1">
                         <span className="block font-display text-[22px] font-semibold tracking-tight text-ink-900">
                           {u.label}

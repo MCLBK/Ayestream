@@ -5,8 +5,6 @@ type Variant = 'brand' | 'dark' | 'muted' | 'outline' | 'success' | 'warn' | 'da
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: Variant
-  /** Affiche un point de statut à gauche du libellé */
-  dot?: boolean
 }
 
 const styles: Record<Variant, string> = {
@@ -20,18 +18,7 @@ const styles: Record<Variant, string> = {
   info: 'bg-info-50 text-info-700 ring-info-500/15',
 }
 
-const dots: Record<Variant, string> = {
-  brand: 'bg-brand-500',
-  success: 'bg-brand-500',
-  dark: 'bg-brand-500',
-  muted: 'bg-ink-900/40',
-  outline: 'bg-ink-900/40',
-  warn: 'bg-warn-500',
-  danger: 'bg-danger-500',
-  info: 'bg-info-500',
-}
-
-export function Badge({ className, variant = 'muted', dot, children, ...props }: BadgeProps) {
+export function Badge({ className, variant = 'muted', children, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
@@ -41,7 +28,6 @@ export function Badge({ className, variant = 'muted', dot, children, ...props }:
       )}
       {...props}
     >
-      {dot && <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', dots[variant])} aria-hidden />}
       {children}
     </span>
   )

@@ -225,7 +225,7 @@ export function ProductsManager({ initialProducts }: { initialProducts: Product[
     <div className="space-y-6">
       <PageHeader
         title="Produits"
-        description={`${products.length} offre${products.length > 1 ? 's' : ''} · ${activeCount} visible${activeCount > 1 ? 's' : ''} sur le site`}
+        description={`${products.length} offre${products.length > 1 ? 's' : ''} · ${activeCount} visible${activeCount > 1 ? 's' : ''} sur le site`}
         actions={
           <Button onClick={openCreate} size="sm">
             <Plus className="h-4 w-4" />
@@ -440,7 +440,7 @@ export function ProductsManager({ initialProducts }: { initialProducts: Product[
               value={form.compareAtPrice}
               error={fieldErrors.compareAtPrice}
               onChange={(e) => setForm({ ...form, compareAtPrice: e.target.value })}
-              hint={discount !== null ? `Réduction affichée : −${discount}%` : undefined}
+              hint={discount !== null ? `Réduction affichée : −${discount}%` : undefined}
             />
             <Input
               label="Durée"
@@ -493,7 +493,7 @@ export function ProductsManager({ initialProducts }: { initialProducts: Product[
         onClose={() => !deleting && setToDelete(null)}
         onConfirm={confirmDelete}
         loading={deleting}
-        title="Supprimer cette offre ?"
+        title="Supprimer cette offre ?"
         confirmLabel="Supprimer définitivement"
         description={
           <>

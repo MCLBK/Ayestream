@@ -35,7 +35,7 @@ export function HowItWorks({ products }: { products: Product[] }) {
     {
       key: 'automatic',
       icon: Zap,
-      label: 'Automatique',
+      label: 'Livraison automatique',
       title: 'Livré par email',
       steps: ['Un compte est attribué depuis notre stock.', 'Vos identifiants arrivent par email, en général en quelques minutes.'],
       services: automatic,
@@ -45,7 +45,7 @@ export function HowItWorks({ products }: { products: Product[] }) {
     {
       key: 'manual',
       icon: WhatsAppIcon,
-      label: 'Accompagné',
+      label: 'Activation accompagnée',
       title: 'Activé sur WhatsApp',
       steps: [
         'Un lien WhatsApp pré-rempli avec votre commande apparaît sur la page de confirmation.',
@@ -62,15 +62,10 @@ export function HowItWorks({ products }: { products: Product[] }) {
       <Container>
         <Reveal>
           <SectionHeading
-            index="03"
             eyebrow="Fonctionnement"
             tone="dark"
-            title={
-              <>
-                Choisir, payer, recevoir.
-                <span className="text-white/35"> Rien d&apos;autre.</span>
-              </>
-            }
+            title="Choisir, payer, recevoir."
+            description="Le parcours est le même pour tous les services. Seule la livraison change."
           />
         </Reveal>
 
@@ -83,8 +78,7 @@ export function HowItWorks({ products }: { products: Product[] }) {
                 <step.icon className="h-4 w-4" aria-hidden />
               </span>
               <div className="sm:mt-6">
-                <p className="font-mono text-micro uppercase text-white/40">Étape 0{i + 1}</p>
-                <h3 className="mt-1.5 text-[17px] font-semibold">{step.title}</h3>
+                <h3 className="text-base font-semibold">{step.title}</h3>
                 <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-white/55">{step.text}</p>
               </div>
             </Reveal>
@@ -95,27 +89,24 @@ export function HowItWorks({ products }: { products: Product[] }) {
         <div className="mt-16 grid gap-4 lg:grid-cols-2">
           {tracks.map((track, i) => (
             <Reveal key={track.key} delay={i * 0.08} className="h-full">
-              <article className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+              <article className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-micro uppercase text-white/45">Étape 04 · {track.label}</p>
+                  <p className="text-[13px] font-medium text-white/50">{track.label}</p>
                   <track.icon className={`h-5 w-5 ${track.accent}`} aria-hidden />
                 </div>
-                <h3 className="mt-4 font-display text-[28px] font-semibold tracking-tight">{track.title}</h3>
-                <ol className="mt-5 space-y-3">
-                  {track.steps.map((s, j) => (
-                    <li key={s} className="flex gap-3 text-[15px] leading-relaxed text-white/70">
-                      <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/[0.07] font-mono text-[10px] text-white/60">
-                        {j + 1}
-                      </span>
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em]">{track.title}</h3>
+                <div className="mt-5 space-y-2 border-l border-white/10 pl-4">
+                  {track.steps.map((s) => (
+                    <p key={s} className="text-[15px] leading-relaxed text-white/65">
                       {s}
-                    </li>
+                    </p>
                   ))}
-                </ol>
+                </div>
 
                 <div className="mt-auto pt-8">
                   {track.services.length > 0 && (
                     <>
-                      <p className="font-mono text-micro uppercase text-white/35">Services concernés</p>
+                      <p className="text-[13px] font-medium text-white/40">Services concernés</p>
                       <ul className="mt-3 flex flex-wrap gap-1.5">
                         {track.services.map((name) => (
                           <li key={name} className="rounded-md border border-white/10 px-2 py-1 text-[13px] text-white/75">

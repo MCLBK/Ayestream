@@ -22,7 +22,7 @@ const FULFILLMENT_VARIANT: Record<FulfillmentStatus, Variant> = {
 
 export function PaymentBadge({ status }: { status: PaymentStatus }) {
   return (
-    <Badge variant={PAYMENT_VARIANT[status] || 'muted'} dot>
+    <Badge variant={PAYMENT_VARIANT[status] || 'muted'}>
       {PAYMENT_STATUS_LABELS[status] || status}
     </Badge>
   )
@@ -30,7 +30,7 @@ export function PaymentBadge({ status }: { status: PaymentStatus }) {
 
 export function FulfillmentBadge({ status }: { status: FulfillmentStatus }) {
   return (
-    <Badge variant={FULFILLMENT_VARIANT[status] || 'muted'} dot>
+    <Badge variant={FULFILLMENT_VARIANT[status] || 'muted'}>
       {FULFILLMENT_LABELS[status] || status}
     </Badge>
   )

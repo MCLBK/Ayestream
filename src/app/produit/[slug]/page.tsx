@@ -63,7 +63,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
       <Container>
         {/* Fil d'Ariane */}
         <nav aria-label="Fil d'Ariane" className="pt-6 sm:pt-8">
-          <ol className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap font-mono text-micro uppercase text-ink-900/45">
+          <ol className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-[13px] text-ink-900/45">
             <li>
               <Link href="/offres" className="hover:text-ink-900">
                 Offres
@@ -102,19 +102,17 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
 
           <div className="min-w-0 lg:col-start-1 lg:row-start-2">
             <section className="border-t border-ink-900/10 pt-10 lg:mt-12">
-              <h2 className="label-mono">Description</h2>
+              <h2 className="label">Description</h2>
               <p className="mt-4 whitespace-pre-line text-[16px] leading-relaxed text-ink-900/70">{product.description}</p>
             </section>
 
             {product.features?.length > 0 && (
               <section className="mt-10 border-t border-ink-900/10 pt-10">
-                <h2 className="label-mono">Inclus dans l&apos;accès</h2>
+                <h2 className="label">Inclus dans l&apos;accès</h2>
                 <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                   {product.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3 text-[15px] text-ink-900/80">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-700">
-                        <Check className="h-3.5 w-3.5" aria-hidden />
-                      </span>
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-ink-900/40" aria-hidden />
                       {feature}
                     </li>
                   ))}
@@ -123,7 +121,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
             )}
 
             <section className="mt-10 border-t border-ink-900/10 pt-10">
-              <h2 className="label-mono">Après votre paiement</h2>
+              <h2 className="label">Après votre paiement</h2>
               <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-900/60">{DELIVERY_COPY[product.type].detail}</p>
               <AfterPayment type={product.type} className="mt-6" />
             </section>
@@ -182,7 +180,7 @@ function PurchasePanel({ product, duration }: { product: Product; duration: stri
       <div className="p-6 sm:p-7">
         <div className="flex items-end justify-between gap-4">
           <Price price={product.price} compareAt={product.compare_at_price} size="lg" />
-          <p className="pb-1 text-right font-mono text-micro uppercase text-ink-900/45">
+          <p className="pb-1 text-right text-[13px] text-ink-900/45">
             Durée
             <span className="mt-0.5 block font-body text-sm font-semibold normal-case tracking-normal text-ink-900">{duration}</span>
           </p>

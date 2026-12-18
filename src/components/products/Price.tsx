@@ -26,7 +26,7 @@ export function Price({
           <span className={cn('line-through tabular', dark ? 'text-white/40' : 'text-ink-900/40')}>
             {formatAmount(compareAt!)} FCFA
           </span>
-          <span className={cn('rounded px-1 font-mono text-[10px] font-medium', dark ? 'bg-brand-500/20 text-brand-300' : 'bg-brand-50 text-brand-700')}>
+          <span className={cn('text-xs font-semibold', dark ? 'text-brand-300' : 'text-brand-700')}>
             −{discount}%
           </span>
         </p>
@@ -34,10 +34,10 @@ export function Price({
       <p className="flex flex-wrap items-baseline gap-x-1.5">
         <span
           className={cn(
-            'font-display font-semibold tabular tracking-tight',
+            'font-display font-semibold tabular tracking-[-0.02em]',
             size === 'sm' && 'text-lg',
             size === 'md' && 'text-[22px]',
-            size === 'lg' && 'text-[40px] leading-none',
+            size === 'lg' && 'text-[36px] leading-none',
             dark ? 'text-white' : 'text-ink-900'
           )}
         >

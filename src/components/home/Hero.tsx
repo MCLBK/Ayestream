@@ -40,30 +40,20 @@ export function Hero({ products }: { products: Product[] }) {
     <section className="relative overflow-hidden border-b border-ink-900/[0.07] bg-surface-paper">
       <Container
         className={cn(
-          'grid items-center gap-14 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:gap-10 lg:pb-24 lg:pt-20',
+          'grid items-center gap-14 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:gap-12 lg:pb-24 lg:pt-24',
           showcase.length > 0 && 'lg:grid-cols-[1.45fr_1fr]'
         )}
       >
         <div className="max-w-3xl">
           <Reveal>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-ink-900/[0.08] bg-white py-1 pl-1.5 pr-3.5 text-[13px] text-ink-900/65 shadow-xs">
-              <span className="flex h-5 items-center gap-1.5 rounded-full bg-ink-900 px-2 font-mono text-[10px] uppercase tracking-[0.1em] text-white">
-                <span className="h-1.5 w-1.5 animate-signal rounded-full bg-brand-500" aria-hidden />
-                {products.length > 0 ? `${products.length} services` : 'En ligne'}
-              </span>
-              Streaming · Musique · IA
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <h1 className="mt-7 font-display text-display font-semibold text-ink-900">
+            <h1 className="font-display text-display font-semibold text-ink-900">
               Vos abonnements premium,{' '}
               <span className="text-ink-900/35">payés en Mobile&nbsp;Money.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-ink-900/60 sm:text-lg">
+            <p className="mt-6 max-w-[33rem] text-[17px] leading-relaxed text-ink-900/60">
               {serviceList(products)} Choisissez un service, payez via FedaPay&nbsp;: l&apos;accès arrive par
               email, ou s&apos;active avec vous sur WhatsApp.
             </p>
@@ -83,15 +73,15 @@ export function Hero({ products }: { products: Product[] }) {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <dl className="mt-12 grid max-w-xl grid-cols-3 divide-x divide-ink-900/[0.08] border-y border-ink-900/[0.08]">
+            <dl className="mt-12 grid max-w-xl divide-y divide-ink-900/[0.08] border-t border-ink-900/[0.08] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {[
                 ['Paiement', 'FedaPay'],
                 ['Moyens', 'Mobile Money, carte'],
                 ['Support', 'WhatsApp, 7j/7'],
               ].map(([k, v]) => (
-                <div key={k} className="px-3 py-3.5 first:pl-0 sm:px-4">
-                  <dt className="label-mono">{k}</dt>
-                  <dd className="mt-1 text-[13px] font-medium leading-snug text-ink-900 sm:text-sm">{v}</dd>
+                <div key={k} className="flex items-baseline justify-between gap-4 py-3 sm:block sm:px-5 sm:py-0 sm:pt-4 sm:first:pl-0">
+                  <dt className="label">{k}</dt>
+                  <dd className="text-sm font-medium leading-snug text-ink-900 sm:mt-0.5">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -99,7 +89,7 @@ export function Hero({ products }: { products: Product[] }) {
         </div>
 
         {showcase.length > 0 && (
-          <div className="relative">
+          <div className="relative hidden lg:block">
             <PassStack products={showcase} />
           </div>
         )}

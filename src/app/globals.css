@@ -84,9 +84,10 @@
 }
 
 @layer components {
-  /* Étiquette mono : métadonnées, index, références techniques */
-  .label-mono {
-    @apply font-mono text-micro uppercase text-ink-900/45;
+  /* Libellé d'interface : petit, en casse normale, sans effet.
+     Le mono est réservé aux références techniques (n° de commande, ID). */
+  .label {
+    @apply text-[13px] font-medium leading-5 text-ink-900/50;
   }
 
   /* Ligne de perforation d'un "pass" : séparation talon / corps */

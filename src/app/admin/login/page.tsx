@@ -52,13 +52,12 @@ export default function AdminLoginPage() {
           <span className="font-display text-[17px] font-semibold tracking-tight">AyeStream</span>
         </div>
         <div>
-          <p className="font-mono text-micro uppercase text-white/40">Back-office</p>
-          <p className="mt-4 max-w-sm font-display text-[34px] font-semibold leading-[1.1] tracking-[-0.03em]">
-            Commandes, stock et catalogue <span className="text-white/35">au même endroit.</span>
+          <p className="text-[13px] font-medium text-white/40">Back-office</p>
+          <p className="mt-4 max-w-sm font-display text-[30px] font-semibold leading-[1.15] tracking-[-0.025em]">
+            Commandes, stock et catalogue au même endroit.
           </p>
         </div>
-        <p className="flex items-center gap-2 text-xs text-white/40">
-          <span className="h-1.5 w-1.5 animate-signal rounded-full bg-brand-500" aria-hidden />
+        <p className="text-xs text-white/40">
           Accès réservé aux administrateurs
         </p>
       </div>

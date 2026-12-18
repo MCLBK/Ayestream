@@ -12,7 +12,7 @@ function ProductLine({ product }: { product: Product }) {
       <ProductVisual product={product} variant="thumb" sizes="56px" className="h-14 w-14 shrink-0 rounded-xl" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[15px] font-semibold text-ink-900">{product.title}</p>
-        <p className="mt-0.5 font-mono text-micro uppercase text-ink-900/45">{product.duration_label || '1 mois'}</p>
+        <p className="mt-0.5 text-[13px] font-medium text-ink-900/45">{product.duration_label || '1 mois'}</p>
       </div>
       <p className="shrink-0 font-display text-base font-semibold tabular text-ink-900">{formatPrice(product.price)}</p>
     </div>
@@ -28,7 +28,7 @@ export function OrderSummary({ product, className }: { product: Product; classNa
       className={cn('overflow-hidden rounded-2xl border border-ink-900/[0.08] bg-white shadow-xs [--notch-bg:#FAFAF8]', className)}
     >
       <div className="p-5 sm:p-6">
-        <h2 className="label-mono">Votre commande</h2>
+        <h2 className="label">Votre commande</h2>
         <div className="mt-4">
           <ProductLine product={product} />
         </div>
@@ -71,7 +71,7 @@ export function OrderSummaryCompact({ product }: { product: Product }) {
 export function WhatHappensNext({ product }: { product: Product }) {
   return (
     <section className="rounded-2xl border border-ink-900/[0.08] bg-surface-paper p-5 sm:p-6">
-      <h2 className="label-mono">Ensuite</h2>
+      <h2 className="label">Ensuite</h2>
       <AfterPayment type={product.type} compact className="mt-5" />
     </section>
   )

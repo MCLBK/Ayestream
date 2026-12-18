@@ -55,10 +55,10 @@ const config: Config = {
       },
       fontSize: {
         // Échelle éditoriale : fluide sur les grands titres uniquement
-        display: ['clamp(2.5rem, 5.4vw, 4.4rem)', { lineHeight: '0.98', letterSpacing: '-0.045em' }],
-        title: ['clamp(1.9rem, 3.6vw, 2.9rem)', { lineHeight: '1.05', letterSpacing: '-0.035em' }],
-        heading: ['1.375rem', { lineHeight: '1.25', letterSpacing: '-0.02em' }],
-        micro: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.08em' }],
+        display: ['clamp(2.375rem, 5vw, 4rem)', { lineHeight: '1.04', letterSpacing: '-0.032em' }],
+        title: ['clamp(1.75rem, 3.2vw, 2.5rem)', { lineHeight: '1.1', letterSpacing: '-0.028em' }],
+        heading: ['1.25rem', { lineHeight: '1.3', letterSpacing: '-0.015em' }],
+        micro: ['0.75rem', { lineHeight: '1rem', letterSpacing: '0' }],
       },
       borderRadius: {
         // Contrôles 12px · cartes 20px · grands panneaux 28px

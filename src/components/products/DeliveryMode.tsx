@@ -38,7 +38,7 @@ export function DeliveryMode({
       )}
     >
       <Icon
-        className={cn('h-3.5 w-3.5 shrink-0', type === 'automatic' ? 'text-brand-600' : 'text-whatsapp-dark', tone === 'dark' && type === 'automatic' && 'text-brand-500')}
+        className={cn('h-3.5 w-3.5 shrink-0', tone === 'dark' ? 'text-white/50' : 'text-ink-900/45')}
         aria-hidden
       />
       {DELIVERY_COPY[type][variant]}

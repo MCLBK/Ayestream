@@ -63,7 +63,7 @@ export function CatalogShell({
                   )}
                 >
                   {tab.label}
-                  <span className={cn('font-mono text-[11px] tabular', active ? 'text-white/55' : 'text-ink-900/35')}>
+                  <span className={cn('text-xs tabular', active ? 'text-white/55' : 'text-ink-900/35')}>
                     {counts[tab.value] ?? 0}
                   </span>
                 </button>

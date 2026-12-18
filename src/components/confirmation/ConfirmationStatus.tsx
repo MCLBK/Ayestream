@@ -14,6 +14,7 @@ import {
   Loader2,
   Hourglass,
   Info,
+  RefreshCw,
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
 import { buttonVariants } from '@/components/ui/Button'
@@ -133,22 +134,22 @@ export function ConfirmationStatus({
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-6 py-6 text-sm sm:px-8">
           <div className="col-span-2 flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <dt className="label-mono">Commande</dt>
+              <dt className="label">Commande</dt>
               <dd className="mt-1 font-mono text-[15px] font-medium tracking-wide text-ink-900">{order.order_number}</dd>
             </div>
             <CopyButton value={order.order_number} />
           </div>
           <div className="min-w-0">
-            <dt className="label-mono">Produit</dt>
+            <dt className="label">Produit</dt>
             <dd className="mt-1 truncate font-medium text-ink-900">{order.product_title}</dd>
           </div>
           <div>
-            <dt className="label-mono">Montant</dt>
+            <dt className="label">Montant</dt>
             <dd className="mt-1 font-medium tabular text-ink-900">{formatPrice(order.product_price)}</dd>
           </div>
           {order.product_type === 'manual' && order.activation_email && (
             <div className="col-span-2 min-w-0">
-              <dt className="label-mono">Compte à activer</dt>
+              <dt className="label">Compte à activer</dt>
               <dd className="mt-1 truncate text-ink-900">{order.activation_email}</dd>
             </div>
           )}
@@ -192,7 +193,7 @@ export function ConfirmationStatus({
       <div className="mt-6 flex items-center justify-between gap-4 text-sm">
         {shouldPoll && !stopped ? (
           <span className="inline-flex items-center gap-2 text-ink-900/45">
-            <span className="h-1.5 w-1.5 animate-signal rounded-full bg-brand-500" aria-hidden />
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden />
             Mise à jour automatique
           </span>
         ) : (
@@ -282,18 +283,18 @@ function StatusHead({ view, order, redirectHint }: { view: View; order: OrderSta
     },
     whatsapp: {
       eyebrow: 'Paiement confirmé',
-      title: 'Dernière étape : l’activation',
-      text: 'Ouvrez WhatsApp avec le message pré-rempli : il contient votre numéro de commande et l’adresse à activer. L’équipe s’occupe du reste.',
+      title: 'Dernière étape : l’activation',
+      text: 'Ouvrez WhatsApp avec le message pré-rempli : il contient votre numéro de commande et l’adresse à activer. L’équipe s’occupe du reste.',
     },
     issue: {
       eyebrow: 'Paiement confirmé',
       title: 'Votre commande est entre les mains de l’équipe',
-      text: 'Votre paiement est bien reçu, mais la livraison automatique n’a pas pu aboutir. La commande est signalée à notre équipe pour un traitement manuel ; contactez-nous pour accélérer.',
+      text: 'Votre paiement est bien reçu, mais la livraison automatique n’a pas pu aboutir. La commande est signalée à notre équipe pour un traitement manuel ; contactez-nous pour accélérer.',
     },
     failed: {
       eyebrow: 'Paiement non confirmé',
       title: 'Le paiement n’a pas abouti',
-      text: 'FedaPay n’a pas validé la transaction. Aucun accès n’a été délivré pour cette commande ; vous pouvez réessayer.',
+      text: 'FedaPay n’a pas validé la transaction. Aucun accès n’a été délivré pour cette commande ; vous pouvez réessayer.',
     },
     refunded: {
       eyebrow: 'Remboursée',
@@ -306,7 +307,7 @@ function StatusHead({ view, order, redirectHint }: { view: View; order: OrderSta
   return (
     <div>
       <StatusIcon view={view} />
-      <p className="label-mono mt-6">{c.eyebrow}</p>
+      <p className="label mt-6">{c.eyebrow}</p>
       <h1 className="mt-2 font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] text-ink-900 sm:text-[30px]">
         {c.title}
       </h1>
@@ -345,7 +346,7 @@ function Progress({ view }: { view: View }) {
           </div>
           <p
             className={cn(
-              'mt-2 font-mono text-micro uppercase',
+              'mt-2 text-[13px] font-medium',
               s.state === 'idle' ? 'text-ink-900/30' : s.state === 'error' ? 'text-danger-700' : 'text-ink-900/60'
             )}
           >

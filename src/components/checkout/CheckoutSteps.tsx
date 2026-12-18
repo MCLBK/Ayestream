@@ -14,7 +14,7 @@ export function CheckoutSteps({ current, className }: { current: number; classNa
           <li key={label} className="flex min-w-0 items-center gap-2 sm:gap-3" aria-current={active ? 'step' : undefined}>
             <span
               className={cn(
-                'flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium',
+                'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular',
                 done && 'bg-brand-500 text-brand-fg',
                 active && 'bg-ink-900 text-white',
                 !done && !active && 'border border-ink-900/15 text-ink-900/40'

@@ -19,7 +19,7 @@ export function ProductCard({ product, className, priority }: { product: Product
       href={`/produit/${product.slug}`}
       className={cn(
         'group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-900/[0.07] bg-white shadow-xs',
-        'transition-[box-shadow,transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-ink-900/[0.12] hover:shadow-lift',
+        'transition-[box-shadow,transform,border-color] duration-300 ease-out hover:border-ink-900/[0.14] hover:shadow-soft',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2',
         className
       )}
@@ -28,12 +28,12 @@ export function ProductCard({ product, className, priority }: { product: Product
       <ProductVisual
         product={product}
         priority={priority}
-        className="aspect-[16/10] w-full [&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-out group-hover:[&_img]:scale-[1.03]"
+        className="aspect-[2/1] w-full sm:aspect-[16/10] [&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-out group-hover:[&_img]:scale-[1.03]"
       />
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
         <DeliveryMode type={product.type} />
-        <h3 className="mt-2 font-display text-[19px] font-semibold leading-snug tracking-tight text-ink-900">
+        <h3 className="mt-2 font-display text-lg font-semibold leading-snug tracking-[-0.015em] text-ink-900">
           {product.title}
         </h3>
 

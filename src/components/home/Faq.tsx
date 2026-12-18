@@ -11,34 +11,33 @@ import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon'
  */
 const QUESTIONS = [
   {
-    q: 'Comment mon paiement est-il vérifié ?',
+    q: 'Comment mon paiement est-il vérifié ?',
     a: "Le paiement est traité par FedaPay. Votre commande n'est validée que lorsque FedaPay confirme la transaction directement à nos serveurs. Le simple retour sur notre site après le paiement ne suffit pas.",
   },
   {
-    q: 'Quels moyens de paiement sont acceptés ?',
+    q: 'Quels moyens de paiement sont acceptés ?',
     a: 'Mobile Money et carte bancaire, via la page de paiement sécurisée de FedaPay. AyeStream ne voit ni ne conserve vos données bancaires.',
   },
   {
-    q: 'En combien de temps vais-je recevoir mon accès ?',
-    a: "Pour les services à livraison automatique, les identifiants sont envoyés par email dès la confirmation du paiement, en général en quelques minutes. Pour les services à activation accompagnée, un lien WhatsApp apparaît sur la page de confirmation : l'activation commence dès que vous nous écrivez.",
+    q: 'En combien de temps vais-je recevoir mon accès ?',
+    a: "Pour les services à livraison automatique, les identifiants sont envoyés par email dès la confirmation du paiement, en général en quelques minutes. Pour les services à activation accompagnée, un lien WhatsApp apparaît sur la page de confirmation : l'activation commence dès que vous nous écrivez.",
   },
   {
     q: "Je n'ai pas reçu l'email avec mes accès.",
     a: 'Vérifiez votre dossier de courriers indésirables. Si rien n’est arrivé après quelques minutes, contactez-nous sur WhatsApp en indiquant votre numéro de commande (format AYE-XXXXXX).',
   },
   {
-    q: "Que se passe-t-il si un service n'est plus en stock ?",
+    q: "Que se passe-t-il si un service n'est plus en stock ?",
     a: "Si aucun compte n'est disponible au moment où votre paiement est confirmé, votre commande est automatiquement signalée à notre équipe, qui la traite manuellement. Vous n'avez rien à refaire.",
   },
 ]
 
 export function Faq({ whatsappNumber }: { whatsappNumber?: string | null }) {
   return (
-    <section id="faq" className="py-20 sm:py-28">
+    <section id="faq" className="pb-16 pt-20 sm:pb-20 sm:pt-28">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <Reveal>
           <SectionHeading
-            index="04"
             eyebrow="Questions"
             title="Ce qu'on nous demande avant d'acheter."
           />

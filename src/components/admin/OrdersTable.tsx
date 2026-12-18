@@ -66,7 +66,7 @@ export function OrdersTable({
     <div className="space-y-6">
       <PageHeader
         title="Commandes"
-        description={`${orders.length} commande${orders.length > 1 ? 's' : ''} au total`}
+        description={`${orders.length} commande${orders.length > 1 ? 's' : ''} au total`}
         actions={
           <a href={csvHref} className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             <Download className="h-4 w-4" />
@@ -94,7 +94,7 @@ export function OrdersTable({
                 {t.label}
                 <span
                   className={cn(
-                    'font-mono text-[11px] tabular',
+                    'text-xs tabular',
                     active ? 'text-white/55' : t.value === 'a-traiter' && counts[t.value] ? 'text-warn-700' : 'text-ink-900/35'
                   )}
                 >
@@ -259,8 +259,8 @@ function OrderDetails({ order, onClose }: { order: Order | null; onClose: () => 
           {needsAction(order) && (
             <p className="mt-4 rounded-xl border border-warn-500/25 bg-warn-50 px-4 py-3 text-[13px] text-warn-700">
               {order.fulfillment_status === 'failed'
-                ? 'Paiement reçu mais livraison automatique en échec (stock vide ?) : à livrer manuellement.'
-                : "Paiement reçu : en attente du message WhatsApp du client pour l'activation."}
+                ? 'Paiement reçu mais livraison automatique en échec (stock vide ?) : à livrer manuellement.'
+                : "Paiement reçu : en attente du message WhatsApp du client pour l'activation."}
             </p>
           )}
           <dl className="mt-5 divide-y divide-ink-900/[0.06] rounded-xl border border-ink-900/[0.07]">

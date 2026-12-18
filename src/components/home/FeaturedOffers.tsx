@@ -20,7 +20,6 @@ export function FeaturedOffers({ products }: { products: Product[] }) {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <Reveal>
             <SectionHeading
-              index="02"
               eyebrow="Sélection"
               title="Les accès les plus demandés"
               description="Le prix affiché est le montant réglé sur FedaPay. La durée d'accès figure sur chaque pass."

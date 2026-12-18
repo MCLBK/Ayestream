@@ -102,7 +102,7 @@ export default async function AdminStatsPage() {
                         day.revenue === 0 ? 'bg-ink-900/[0.06]' : today ? 'bg-brand-500' : 'bg-ink-900 group-hover:bg-ink-700'
                       )}
                       style={{ height: day.revenue === 0 ? '3px' : `${Math.max(4, pct)}%` }}
-                      title={`${day.label} : ${formatPrice(day.revenue)} (${day.count} commande${day.count > 1 ? 's' : ''})`}
+                      title={`${day.label} : ${formatPrice(day.revenue)} (${day.count} commande${day.count > 1 ? 's' : ''})`}
                     />
                     {day.revenue > 0 && (
                       <span className="pointer-events-none absolute -top-7 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-ink-900 px-2 py-1 text-[11px] tabular text-white group-hover:block">
@@ -110,14 +110,14 @@ export default async function AdminStatsPage() {
                       </span>
                     )}
                   </div>
-                  <span className={cn('font-mono text-[10px] uppercase', today ? 'text-ink-900' : 'text-ink-900/40')}>
+                  <span className={cn('text-[11px] tabular', today ? 'text-ink-900' : 'text-ink-900/40')}>
                     {day.weekday}
                   </span>
                 </div>
               )
             })}
           </div>
-          <div className="mt-2 flex justify-between font-mono text-[10px] uppercase text-ink-900/35">
+          <div className="mt-2 flex justify-between text-[11px] tabular text-ink-900/40">
             <span>{revenueByDay[0].label}</span>
             <span>Aujourd&apos;hui</span>
           </div>
@@ -137,7 +137,7 @@ export default async function AdminStatsPage() {
                     <span className="font-medium text-ink-900">{CATEGORY_LABELS[category] || category}</span>
                     <span className="tabular text-ink-900/60">
                       {formatPrice(revenue)}
-                      <span className="ml-2 font-mono text-[11px] text-ink-900/35">{Math.round((revenue / totalRevenue) * 100)}%</span>
+                      <span className="ml-2 text-xs tabular text-ink-900/40">{Math.round((revenue / totalRevenue) * 100)}%</span>
                     </span>
                   </div>
                   <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-ink-900/[0.06]">
@@ -157,7 +157,6 @@ export default async function AdminStatsPage() {
             <ol className="divide-y divide-ink-900/[0.06]">
               {topProducts.map((p, i) => (
                 <li key={p.title + i} className="flex items-center gap-4 px-5 py-3">
-                  <span className="w-5 font-mono text-[11px] text-ink-900/35">0{i + 1}</span>
                   <span className="min-w-0 flex-1 truncate text-sm text-ink-900">{p.title}</span>
                   <span className="text-xs text-ink-900/45">{p.count} vente{p.count > 1 ? 's' : ''}</span>
                   <span className="w-28 text-right text-sm tabular text-ink-900">{formatPrice(p.revenue)}</span>

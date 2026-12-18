@@ -102,7 +102,7 @@ export default async function AdminDashboardPage() {
               <span className="flex items-center gap-2">
                 À traiter
                 {d.toHandle.length > 0 && (
-                  <span className="rounded-md bg-warn-50 px-1.5 py-0.5 font-mono text-[11px] text-warn-700">{d.toHandle.length}</span>
+                  <span className="rounded-md bg-warn-50 px-1.5 py-0.5 text-xs font-semibold tabular text-warn-700">{d.toHandle.length}</span>
                 )}
               </span>
             }
@@ -166,7 +166,7 @@ export default async function AdminDashboardPage() {
                     <span className="min-w-0 flex-1 truncate text-sm text-ink-900">{s.title}</span>
                     <span
                       className={cn(
-                        'font-mono text-sm tabular',
+                        'text-sm font-medium tabular',
                         s.available === 0 ? 'text-danger-700' : s.available <= LOW_STOCK ? 'text-warn-700' : 'text-ink-900/70'
                       )}
                     >

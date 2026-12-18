@@ -57,21 +57,21 @@ export default async function OffresPage({ searchParams }: { searchParams: Searc
         <header className="grid gap-6 pb-8 pt-10 sm:pt-14 md:grid-cols-[1.4fr_1fr] md:items-end">
           <div>
             <Eyebrow>Catalogue</Eyebrow>
-            <h1 className="mt-4 font-display text-title font-semibold text-ink-900">
+            <h1 className="mt-2 font-display text-title font-semibold text-ink-900">
               {active ? active.label : 'Tous les accès'}
             </h1>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-ink-900/60 md:justify-self-end md:text-right">
             {active
               ? active.line
-              : 'Choisissez un service : le mode de livraison et la durée sont indiqués sur chaque pass.'}
+              : 'Choisissez un service : le mode de livraison et la durée sont indiqués sur chaque pass.'}
           </p>
         </header>
 
         <Suspense fallback={<div className="h-[65px] border-b border-ink-900/[0.07]" />}>
           <CatalogShell categories={UNIVERSES.map(({ value, label }) => ({ value, label: value === 'ia' ? 'IA' : label }))} counts={counts}>
             <CatalogResults>
-              <p className="mb-5 mt-6 font-mono text-micro uppercase text-ink-900/45" aria-live="polite">
+              <p className="mb-5 mt-6 text-[13px] font-medium text-ink-900/45" aria-live="polite">
                 {filtered.length} offre{filtered.length > 1 ? 's' : ''}
               </p>
               <ProductGrid

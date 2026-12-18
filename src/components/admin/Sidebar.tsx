@@ -153,7 +153,7 @@ function SidebarContent({ pathname, email, onClose }: { pathname: string; email:
         <Link href="/admin" className="flex items-center gap-2">
           <Image src="/branding/ayestream-icon-192.png" alt="" width={24} height={24} />
           <span className="font-display text-[15px] font-semibold tracking-tight">AyeStream</span>
-          <span className="rounded border border-white/15 px-1.5 py-px font-mono text-[10px] uppercase tracking-wider text-white/50">
+          <span className="text-[13px] text-white/40">
             Admin
           </span>
         </Link>
@@ -172,7 +172,7 @@ function SidebarContent({ pathname, email, onClose }: { pathname: string; email:
       <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Back-office">
         {NAV_GROUPS.map((group) => (
           <div key={group.label} className="mb-6">
-            <p className="px-3 pb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/35">{group.label}</p>
+            <p className="px-3 pb-2 text-xs font-medium text-white/40">{group.label}</p>
             <ul className="space-y-0.5">
               {group.items.map((item) => {
                 const active = isActive(pathname, item.href)
@@ -208,7 +208,7 @@ function SidebarContent({ pathname, email, onClose }: { pathname: string; email:
           Voir le site
         </Link>
         <div className="mt-2 flex items-center gap-3 rounded-xl bg-white/[0.04] p-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500 font-display text-sm font-semibold uppercase text-brand-fg">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm font-semibold uppercase text-white">
             {(email || 'A').charAt(0)}
           </span>
           <div className="min-w-0 flex-1">

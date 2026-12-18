@@ -83,7 +83,7 @@ function ColorField({
           aria-label={`${label} (hexadécimal)`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          error={valid ? undefined : 'Format attendu : #RRGGBB'}
+          error={valid ? undefined : 'Format attendu : #RRGGBB'}
           containerClassName="flex-1"
           className="font-mono uppercase"
           maxLength={7}
@@ -180,7 +180,7 @@ export function BrandingForm({ initialSettings }: { initialSettings: Settings | 
             </div>
           </Section>
 
-          <Section title="Couleurs" description="Appliquées à tout le site : boutons, accents, surfaces sombres.">
+          <Section title="Couleurs" description="Appliquées à tout le site : boutons, accents, surfaces sombres.">
             <div className="grid gap-4 sm:grid-cols-2">
               <ColorField
                 label="Couleur principale"
@@ -218,7 +218,7 @@ export function BrandingForm({ initialSettings }: { initialSettings: Settings | 
               label="Texte de la bannière"
               optional
               maxLength={255}
-              placeholder="ex : Nouveau — Crunchyroll disponible en livraison instantanée"
+              placeholder="ex : Nouveau — Crunchyroll disponible en livraison instantanée"
               value={form.bannerText}
               onChange={(e) => set('bannerText', e.target.value)}
               hint={form.bannerText ? `${form.bannerText.length}/255 caractères` : 'Laissez vide pour masquer le bandeau.'}
@@ -227,7 +227,7 @@ export function BrandingForm({ initialSettings }: { initialSettings: Settings | 
               label="Image de partage (bannière)"
               value={form.bannerUrl}
               onChange={(v) => set('bannerUrl', v)}
-              hint="Image de partage (WhatsApp, Facebook, X…) — format conseillé 1200 × 630. Vide : image AyeStream par défaut."
+              hint="Image de partage (WhatsApp, Facebook, X…) — format conseillé 1200 × 630. Vide : image AyeStream par défaut."
             />
           </Section>
 
@@ -239,7 +239,7 @@ export function BrandingForm({ initialSettings }: { initialSettings: Settings | 
               value={form.whatsappNumber}
               onChange={(e) => set('whatsappNumber', e.target.value.replace(/[\s+]/g, ''))}
               error={whatsappValid ? undefined : 'Chiffres uniquement, indicatif pays compris (8 à 15 chiffres).'}
-              hint="Format international sans « + » ni espaces, ex : 22990000000."
+              hint="Format international sans « + » ni espaces, ex : 22990000000."
             />
             {form.whatsappNumber && whatsappValid && (
               <a
@@ -260,7 +260,7 @@ export function BrandingForm({ initialSettings }: { initialSettings: Settings | 
 
         {/* Aperçu */}
         <div className="xl:sticky xl:top-10 xl:self-start">
-          <p className="mb-2 font-mono text-micro uppercase text-ink-900/45">Aperçu</p>
+          <p className="mb-2 text-[13px] font-medium text-ink-900/45">Aperçu</p>
           <div className="overflow-hidden rounded-2xl border border-ink-900/[0.08] bg-white shadow-soft">
             {form.bannerText && (
               <div className="truncate px-3 py-1.5 text-center text-[10px] text-white/80" style={{ backgroundColor: secondary }}>
@@ -293,10 +293,7 @@ export function BrandingForm({ initialSettings }: { initialSettings: Settings | 
             </div>
             <div className="px-4 py-4" style={{ backgroundColor: secondary }}>
               <div className="h-2 w-1/2 rounded-sm bg-white/30" />
-              <div className="mt-2 flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: primary }} />
-                <div className="h-1.5 w-1/3 rounded-sm bg-white/15" />
-              </div>
+              <div className="mt-2 h-1.5 w-1/3 rounded-sm bg-white/15" />
             </div>
           </div>
         </div>
@@ -344,7 +341,7 @@ function ImageUrlField({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={value} alt="" className="h-full w-full object-contain" onError={() => setBroken(true)} onLoad={() => setBroken(false)} />
         ) : (
-          <span className="font-mono text-[9px] uppercase text-ink-900/30">{value && broken ? 'Erreur' : 'Vide'}</span>
+          <span className="text-[11px] text-ink-900/35">{value && broken ? 'Erreur' : 'Vide'}</span>
         )}
       </span>
       <Input

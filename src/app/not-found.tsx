@@ -5,7 +5,7 @@ import { buttonVariants } from '@/components/ui/Button'
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-start justify-center px-5 py-20 sm:px-8">
-      <p className="font-mono text-micro uppercase text-ink-900/45">Erreur 404</p>
+      <p className="text-[13px] font-medium text-ink-900/45">Erreur 404</p>
       <h1 className="mt-4 font-display text-title font-semibold text-ink-900">
         Cette page n&apos;existe pas <span className="text-ink-900/35">ou n&apos;est plus disponible.</span>
       </h1>

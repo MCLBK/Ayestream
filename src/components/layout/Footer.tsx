@@ -18,8 +18,8 @@ export function Footer({ settings }: { settings: FooterSettings }) {
   return (
     <footer className="bg-ink-950 text-white">
       <Container className="pb-10 pt-16 sm:pt-20">
-        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr] lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="max-w-sm">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_1fr_1fr_1fr] md:gap-x-8">
+          <div className="col-span-2 max-w-sm md:col-span-1">
             <Logo siteName={siteName} logoUrl={settings?.logo_url} tone="dark" />
             <p className="mt-5 text-sm leading-relaxed text-white/55">
               Abonnements streaming, musique et intelligence artificielle, payés en Mobile Money ou par carte.
@@ -28,7 +28,7 @@ export function Footer({ settings }: { settings: FooterSettings }) {
           </div>
 
           <div>
-            <h3 className="font-mono text-micro uppercase text-white/40">Catalogue</h3>
+            <h3 className="text-[13px] font-medium text-white/40">Catalogue</h3>
             <ul className="mt-5 space-y-3">
               {UNIVERSES.map((u) => (
                 <li key={u.value}>
@@ -46,7 +46,7 @@ export function Footer({ settings }: { settings: FooterSettings }) {
           </div>
 
           <div>
-            <h3 className="font-mono text-micro uppercase text-white/40">Aide</h3>
+            <h3 className="text-[13px] font-medium text-white/40">Aide</h3>
             <ul className="mt-5 space-y-3">
               <li>
                 <Link href="/#comment-ca-marche" className={linkClass}>
@@ -61,8 +61,8 @@ export function Footer({ settings }: { settings: FooterSettings }) {
             </ul>
           </div>
 
-          <div>
-            <h3 className="font-mono text-micro uppercase text-white/40">Contact</h3>
+          <div className="col-span-2 md:col-span-1">
+            <h3 className="text-[13px] font-medium text-white/40">Contact</h3>
             <ul className="mt-5 space-y-3">
               {whatsappNumber && (
                 <li>
@@ -79,7 +79,7 @@ export function Footer({ settings }: { settings: FooterSettings }) {
                 </li>
               )}
               <li>
-                <a href={`mailto:${supportEmail}`} className={linkClass}>
+                <a href={`mailto:${supportEmail}`} className={`${linkClass} break-all`}>
                   {supportEmail}
                 </a>
               </li>
@@ -92,8 +92,7 @@ export function Footer({ settings }: { settings: FooterSettings }) {
           <span>
             © {new Date().getFullYear()} {siteName}
           </span>
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden />
+          <span>
             Paiements traités par FedaPay · Mobile Money &amp; carte bancaire
           </span>
         </div>
