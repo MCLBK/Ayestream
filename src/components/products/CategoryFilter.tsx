@@ -71,9 +71,9 @@ export function CatalogShell({
             })}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             {/* Mode de livraison */}
-            <div className="flex flex-1 rounded-xl bg-ink-900/[0.05] p-1 md:flex-none" role="group" aria-label="Mode de livraison">
+            <div className="flex w-full rounded-xl sm:w-auto bg-ink-900/[0.05] p-1 md:flex-none" role="group" aria-label="Mode de livraison">
               {[
                 { value: 'all', label: 'Tous', icon: null },
                 { value: 'auto', label: 'Email', icon: Zap },
@@ -99,13 +99,13 @@ export function CatalogShell({
             </div>
 
             {/* Tri */}
-            <label className="relative flex h-10 items-center">
+            <label className="relative flex h-10 w-full items-center sm:w-auto">
               <span className="sr-only">Trier les offres</span>
               <ArrowDownUp className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-ink-900/45" aria-hidden />
               <select
                 value={sort}
                 onChange={(e) => update('tri', e.target.value, 'recommande')}
-                className="h-10 cursor-pointer appearance-none rounded-xl border border-ink-900/[0.1] bg-white pl-8 pr-3 text-[13px] font-medium text-ink-900 hover:border-ink-900/25 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+                className="h-10 w-full cursor-pointer appearance-none rounded-xl sm:w-auto border border-ink-900/[0.1] bg-white pl-8 pr-3 text-[13px] font-medium text-ink-900 hover:border-ink-900/25 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
               >
                 <option value="recommande">Recommandé</option>
                 <option value="prix-asc">Prix croissant</option>
